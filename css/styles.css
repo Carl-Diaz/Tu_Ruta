@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --tx: #17302b;
+  --ln: #c9d6d2;
+  --ac: #00695c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10201d;
+    --tx: #e4efec;
+    --ln: #34504a;
+    --ac: #4db6a5;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 16px system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  height: 100vh;
+}
+
+aside {
+  padding: 16px;
+  overflow: auto;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+
+select,
+input,
+button {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid var(--ln);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--tx);
+}
+
+select,
+input {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.primary {
+  width: 100%;
+  background: var(--ac);
+  color: var(--bg);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+li {
+  margin: 8px 0;
+}
+
+li button {
+  padding: 2px 8px;
+  margin-left: 6px;
+}
+
+#estado {
+  min-height: 1.4em;
+}
+
+#mapa {
+  min-height: 100%;
+}
+
+@media (max-width: 700px) {
+  body {
+    display: block;
+    height: auto;
+  }
+
+  #mapa {
+    height: 60vh;
+    min-height: 0;
+  }
+}
