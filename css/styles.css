@@ -8,9 +8,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #10201d;
-    --tx: #e4efec;
-    --ln: #34504a;
+    --bg: #b96730;
+    --tx: #e4e6ef;
+    --ln: #3d3450;
     --ac: #4db6a5;
   }
 }
