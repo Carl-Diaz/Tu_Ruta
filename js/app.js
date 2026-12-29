@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const ZONA = { sur: 10.86, oeste: -72.872, norte: 10.91, este: -72.825 };
 const mapa = L.map('mapa').setView([10.886, -72.848], 15);
 
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -146,7 +147,7 @@ async function buscarEsquina(tipo, via, cruce) {
   const otras = ['Calle', 'Diagonal'].includes(tipo)
     ? '(Carrera|Transversal)'
     : '(Calle|Diagonal)';
-  const caja = '(10.84,-72.90,10.93,-72.80)';
+    const caja = `(${ZONA.sur},${ZONA.oeste},${ZONA.norte},${ZONA.este})`;
   const consulta =
     `[out:json][timeout:15];way[highway][name~"^${tipo} *${patron(via)}$",i]${caja}->.a;` +
     `way[highway][name~"^${otras} *${patron(cruce)}$",i]${caja}->.b;node(w.a)(w.b);out 1;`;
@@ -176,7 +177,7 @@ $('agregar').onclick = async () => {
   const nombre = [direccion, lugar].filter(Boolean).join(', ');
   const ya = guardadas[nombre.toLowerCase()];
 
-  if (ya) {
+  if (ya && ya[1] > ZONA.oeste) {
     agregar(nombre, ...ya);
     mapa.setView(ya, 17);
     return limpiar();
@@ -196,7 +197,7 @@ $('agregar').onclick = async () => {
         format: 'json',
         limit: 1,
         countrycodes: 'co',
-        viewbox: '-72.90,10.93,-72.80,10.84',
+        viewbox: `${ZONA.oeste},${ZONA.norte},${ZONA.este},${ZONA.sur}`,
         bounded: 1,
         q: lugar
       });
